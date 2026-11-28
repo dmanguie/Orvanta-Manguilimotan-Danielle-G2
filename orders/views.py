@@ -169,17 +169,18 @@ def order_status_update(request, pk):
             remarks = form.cleaned_data.get('remarks', '').strip()
 
             if new_status != order.status:
-                old_status = order.status
-                order.status = new_status
-                order.save()
+                with transaction.atomic():
+                    old_status = order.status
+                    order.status = new_status
+                    order.save()
 
-                OrderStatusHistory.objects.create(
-                    order=order,
-                    changed_by=request.user,
-                    old_status=old_status,
-                    new_status=new_status,
-                    remarks=remarks or f'Status updated to {order.get_status_display()}'
-                )
+                    OrderStatusHistory.objects.create(
+                        order=order,
+                        changed_by=request.user,
+                        old_status=old_status,
+                        new_status=new_status,
+                        remarks=remarks or f'Status updated to {order.get_status_display()}'
+                    )
                 messages.success(request, f'Order status updated to {order.get_status_display()}.')
             else:
                 messages.info(request, 'Status unchanged.')
