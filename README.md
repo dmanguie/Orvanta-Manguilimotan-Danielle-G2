@@ -6,7 +6,7 @@ A centralized web-based business operations and order management platform built 
 
 ## 📌 Project Information
 - **Course**: CSIT327 – Information Management 2
-- **Increment**: Project Development 2 – Core Feature (Vertical Slice)
+- **Increment**: Project Development 3 – Hardening of Core Features
 - **Author**: Danielle D. Manguilimotan
 - **Section**: IT317 - G5 / G2
 
@@ -101,14 +101,46 @@ Visit `http://127.0.0.1:8000/` in your browser.
 ---
 
 ## 🧪 Running Automated Tests
+
+The test suite uses an **in-memory SQLite database** automatically, so no Supabase credentials are needed.
+
+### Run all tests
 ```bash
-python manage.py test customers orders
+python manage.py test
 ```
+
+### Run only the core feature tests (orders)
+```bash
+python manage.py test orders
+```
+
+### Run with verbose output
+```bash
+python manage.py test --verbosity=2
+```
+
+### Expected result
+```
+Ran 13 tests in X.XXXs
+OK
+```
+
+The test suite covers:
+- **Valid input** – order creation, total calculation, status update
+- **Invalid input** – deadline before order date, negative price, missing items
+- **Login required** – unauthenticated access to list and create views redirects to login
+- **Blocked access** – another user's order returns 404 on detail and edit
+- **Role restrictions** – staff cannot hard-delete orders
+- **Business rules** – same-status update does not create audit history
 
 ---
 
-## 🌿 Git Branching Strategy
-- **`main`**: Production-ready, stable releases.
+## 🌿 Git Branching Strategy (PD3)
+- **`main`**: Production-ready, stable releases. No direct commits.
 - **`develop`**: Integration branch for ongoing development.
-- **`feature/customer-management`**: Customer CRUD and data isolation.
-- **`feature/order-management`**: Core feature vertical slice (Order, OrderItem, OrderStatusHistory).
+- Work branches (created from develop):
+  - `feature/customer-management` – Customer CRUD and data isolation (PD2)
+  - `feature/order-management` – Core feature vertical slice (PD2)
+  - `hardening/access-control` – 404/500 error pages, custom error handlers, transaction.atomic on status updates (PD3)
+  - `hardening/validation` – Additional server-side validation hardening (PD3)
+  - `test/core-feature-tests` – Expanded test suite with 13 test cases (PD3)
