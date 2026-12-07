@@ -1,12 +1,42 @@
 {% extends 'base.html' %}
+{% block title %}My Profile | Orvanta{% endblock %}
+
 {% block content %}
-<h2>My Profile</h2>
-{% if user.profile_photo %}<img src="{{ user.profile_photo.url }}" width="120">{% endif %}
-<p>Username: {{ user.username }}</p>
-<p>Name: {{ user.get_full_name }}</p>
-<p>Email: {{ user.email }}</p>
-<p>Business: {{ user.business_name }}</p>
-<p>Contact: {{ user.contact_number }}</p>
-<p>Role: {{ user.get_role_display }}</p>
-<a href="{% url 'profile_edit' %}">Edit Profile</a>
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+  <div class="card-header">
+    <h2 class="card-title">My Profile</h2>
+    <a href="{% url 'profile_edit' %}" class="btn btn-primary btn-sm">Edit Profile</a>
+  </div>
+  {% if user.profile_photo %}
+    <div style="margin-bottom: 1rem;">
+      <img src="{{ user.profile_photo.url }}" alt="Profile Photo" style="width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 2px solid #e2e8f0;">
+    </div>
+  {% endif %}
+  <div class="form-row">
+    <div class="form-group">
+      <label>Username</label>
+      <div>{{ user.username }}</div>
+    </div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <div>{{ user.get_full_name|default:"—" }}</div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <div>{{ user.email }}</div>
+    </div>
+    <div class="form-group">
+      <label>Business Name</label>
+      <div>{{ user.business_name|default:"—" }}</div>
+    </div>
+    <div class="form-group">
+      <label>Contact Number</label>
+      <div>{{ user.contact_number|default:"—" }}</div>
+    </div>
+    <div class="form-group">
+      <label>Role</label>
+      <div><span class="badge badge-in_progress">{{ user.get_role_display }}</span></div>
+    </div>
+  </div>
+</div>
 {% endblock %}
