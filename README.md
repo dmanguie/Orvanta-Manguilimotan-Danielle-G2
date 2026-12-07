@@ -10,7 +10,7 @@ A centralized web-based business operations and order management platform built 
 - **Author**: Danielle D. Manguilimotan
 - **Section**: IT317 - G5 / G2
 - **GitHub Repository**: [https://github.com/dmanguie/Orvanta-Manguilimotan-Danielle-G2](https://github.com/dmanguie/Orvanta-Manguilimotan-Danielle-G2)
-- **Live Deployment Link**: *Pending Render deployment URL (updated upon deployment)*
+- **Live Deployment Link**: [https://orvanta-manguilimotan-danielle-g2.onrender.com](https://orvanta-manguilimotan-danielle-g2.onrender.com)
 
 ---
 
@@ -151,3 +151,4 @@ Expected output: `Ran 20 tests ... OK` — covering accounts & role-based redire
   - `deploy/production-settings` – Gunicorn, WhiteNoise, `build.sh`, `Procfile`, `render.yaml`, production settings (PD4)
   - `fix/error-pages-and-auth-ui` – Error/auth template styling & custom 404 tests (PD4)
   - `deploy/update-readme` – README deployment documentation & test accounts (PD4)
+  - `deploy/final-docs` – Live Deployment Link in README & Final SDD PDF/DOCX (PD4)
